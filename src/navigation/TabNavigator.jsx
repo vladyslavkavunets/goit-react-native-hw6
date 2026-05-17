@@ -1,34 +1,31 @@
-import React from 'react';
+import React, { useContext } from 'react';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { Ionicons } from '@expo/vector-icons';
 import { SCREENS } from '../constants/screens';
-import { COLORS } from '../constants/theme';
+import { ThemeContext } from '../context/ThemeContext';
 import { HomeScreen } from '../screens/HomeScreen';
-import { ProfileScreen } from '../screens/ProfileScreen';
+import { CartScreen } from '../screens/CartScreen';
 
 const Tab = createBottomTabNavigator();
 
 export const TabNavigator = () => {
+  const { colors } = useContext(ThemeContext);
+
   return (
     <Tab.Navigator
       screenOptions={({ route }) => ({
         headerShown: false,
-        tabBarActiveTintColor: COLORS.primary,
-        tabBarInactiveTintColor: COLORS.textSecondary,
-        tabBarStyle: { borderTopColor: COLORS.border, backgroundColor: COLORS.background, height: 60, paddingBottom: 10 },
+        tabBarActiveTintColor: colors.primary,
+        tabBarInactiveTintColor: colors.textSecondary,
+        tabBarStyle: { backgroundColor: colors.background, borderTopColor: colors.border },
         tabBarIcon: ({ focused, color, size }) => {
-          let iconName;
-          if (route.name === SCREENS.HOME) {
-            iconName = focused ? 'home' : 'home-outline';
-          } else if (route.name === SCREENS.PROFILE) {
-            iconName = focused ? 'person' : 'person-outline';
-          }
+          let iconName = route.name === SCREENS.HOME ? (focused ? 'home' : 'home-outline') : (focused ? 'cart' : 'cart-outline');
           return <Ionicons name={iconName} size={size} color={color} />;
         },
       })}
     >
       <Tab.Screen name={SCREENS.HOME} component={HomeScreen} options={{ title: 'Головна' }} />
-      <Tab.Screen name={SCREENS.PROFILE} component={ProfileScreen} options={{ title: 'Профіль' }} />
+      <Tab.Screen name={SCREENS.CART} component={CartScreen} options={{ title: 'Кошик' }} />
     </Tab.Navigator>
   );
 };
